@@ -42,6 +42,15 @@ def add_users(user: User):
 def add_tea(tea: Tea):
     teas.append(tea)
     return tea
+@app.put("/users/{user_id}")
+def update_user(user_id: int, updated_user: User):
+    for index, user in enumerate(users):
+        if user.id == user_id:
+            users[index] = updated_user
+            return updated_user
+    raise HTTPException(status_code=404, detail="user not found")
+
+
 
 @app.put("/teas/{tea_id}")
 def update_tea(tea_id: int, updated_tea: Tea):
